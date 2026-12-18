@@ -1,0 +1,92 @@
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid $border-color;
+  backdrop-filter: blur(12px);
+
+  &__container {
+    @include container;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: $secondary-color;
+
+    span {
+      color: $primary-color;
+      margin-right: 5px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 32px;
+
+    a {
+      font-size: 14px;
+      font-weight: 600;
+      color: $text-color;
+      transition: $transition;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__button {
+    @include button-primary;
+  }
+
+  &__toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 25px;
+  }
+
+  @include tablet {
+    &__toggle {
+      display: block;
+    }
+
+    &__nav {
+      display: none;
+      position: absolute;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      padding: 25px;
+      background: white;
+      flex-direction: column;
+      box-shadow: $shadow-card;
+
+      &--open {
+        display: flex;
+      }
+    }
+
+    &__actions {
+      display: none;
+    }
+  }
+}

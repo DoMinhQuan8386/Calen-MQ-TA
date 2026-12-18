@@ -1,0 +1,96 @@
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.features {
+  padding: 100px 0;
+  background: $light-background;
+
+  &__container {
+    @include container;
+  }
+
+  &__heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+
+    span {
+      color: $primary-color;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    p {
+      color: $text-muted;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  &__card {
+    background: white;
+    border: 1px solid $border-color;
+    padding: 28px 22px;
+    border-radius: $radius-md;
+    transition: $transition;
+
+    &:hover {
+      transform: translateY(-7px);
+      box-shadow: $shadow-card;
+    }
+
+    h3 {
+      margin: 18px 0 10px;
+      font-size: 19px;
+    }
+
+    p {
+      color: $text-muted;
+      font-size: 14px;
+      min-height: 90px;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: $primary-color;
+      font-weight: 700;
+      font-size: 13px;
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #e8f1ff;
+    font-size: 26px;
+  }
+
+  @include tablet {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @include mobile {
+    padding: 65px 0;
+
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

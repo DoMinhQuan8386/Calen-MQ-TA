@@ -1,0 +1,47 @@
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.logos {
+  padding: 55px 0;
+  border-bottom: 1px solid $border-color;
+
+  &__container {
+    @include container;
+    text-align: center;
+  }
+
+  p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: $text-muted;
+    margin-bottom: 30px;
+  }
+
+  &__list {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+
+  &__item {
+    font-size: 21px;
+    font-weight: 800;
+    color: #64748b;
+    transition: $transition;
+
+    &:hover {
+      color: $primary-color;
+      transform: translateY(-3px);
+    }
+  }
+
+  @include mobile {
+    &__item {
+      font-size: 16px;
+    }
+  }
+}
