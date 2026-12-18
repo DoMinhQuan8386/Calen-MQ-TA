@@ -1,0 +1,85 @@
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  background: $secondary-color;
+  color: white;
+  padding: 75px 0 25px;
+
+  &__container {
+    @include container;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 55px;
+  }
+
+  &__logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: white;
+  }
+
+  &__brand p {
+    color: #c2d2e4;
+    font-size: 14px;
+    margin-top: 18px;
+    max-width: 260px;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    h4 {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: #c2d2e4;
+      font-size: 13px;
+      transition: $transition;
+
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    p, a {
+      color: #c2d2e4;
+      font-size: 12px;
+    }
+
+    div {
+      display: flex;
+      gap: 22px;
+    }
+  }
+
+  @include tablet {
+    &__top {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @include mobile {
+    &__top {
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+  }
+}

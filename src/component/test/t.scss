@@ -1,0 +1,101 @@
+
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.testimonials {
+  padding: 100px 0;
+  background: $light-background;
+
+  &__container {
+    @include container;
+  }
+
+  &__heading {
+    text-align: center;
+    margin-bottom: 50px;
+
+    span {
+      color: $primary-color;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 42px);
+      margin: 12px 0;
+    }
+
+    p {
+      color: $text-muted;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  &__card {
+    background: white;
+    padding: 28px;
+    border-radius: $radius-md;
+    border: 1px solid $border-color;
+    transition: $transition;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: $shadow-card;
+    }
+  }
+
+  &__stars {
+    color: #f5a623;
+    letter-spacing: 3px;
+  }
+
+  &__review {
+    margin: 22px 0;
+    color: $text-muted;
+    font-size: 14px;
+    min-height: 90px;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    > div {
+      @include flex-center;
+      width: 42px;
+      height: 42px;
+      background: #e4efff;
+      color: $primary-color;
+      border-radius: 50%;
+      font-weight: 800;
+    }
+
+    h4 {
+      font-size: 14px;
+    }
+
+    span {
+      color: $text-muted;
+      font-size: 12px;
+    }
+  }
+
+  @include tablet {
+    &__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @include mobile {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
